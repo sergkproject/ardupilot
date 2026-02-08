@@ -1,0 +1,7 @@
+{
+    "board_id": 1055,
+    "rtc_id": "STM32G431xx",
+    "vendor_id": "IronAxis",
+    "product_id": "GPS-Node-CANFD",
+    "version": "1.0.0"
+}

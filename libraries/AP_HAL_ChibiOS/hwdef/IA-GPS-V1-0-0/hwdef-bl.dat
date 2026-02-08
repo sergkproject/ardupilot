@@ -1,0 +1,18 @@
+# Загрузчик для IronAxis GPS Node (STM32G431CBU3)
+include ../../STM32G431xx/hwdef.dat
+
+# Используем тот же кварц 24МГц для таймингов CAN
+OSCILLATOR_HZ 24000000
+
+# Резервируем место под загрузчик (обычно 16КБ)
+FLASH_RESERVE_START_KB 16
+
+# Указываем основной интерфейс для обновления - CAN1
+PA11 FDCAN1_RX FDCAN1
+PA12 FDCAN1_TX FDCAN1
+
+# Включаем поддержку CAN FD в загрузчике
+define HAL_CANFD_SUPPORTED 1
+# Включаем возможность дешифровки и проверки в BL
+define HAL_BL_VERIFY_SIGNATURE 1
+define AP_BOOTLOADER_FLASH_PROTECTION 1

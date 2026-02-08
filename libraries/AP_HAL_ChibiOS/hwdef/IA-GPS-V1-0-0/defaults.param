@@ -1,0 +1,21 @@
+# Настройка протокола GPS: 21 = SBF (Septentrio Binary Format)
+GPS1_TYPE 21
+
+# Скорость UART1 для связи с mosaic-x5 (рекомендуется 460800 для RTK)
+GPS1_BAUD 460
+
+# Настройка CAN-ноды
+CAN_P1_DRIVER 1
+CAN_D1_PROTOCOL 1
+CAN_D1_UC_NODE 10  # Желаемый Static Node ID (можно менять)
+
+# Включение передачи GPS данных в DroneCAN
+GPS1_CAN_NODE 1
+
+# Настройки для минимизации задержек (актуально для G4)
+SCHED_LOOP_RATE 1000
+# Защита параметров от изменения без авторизации (если реализовано в AP_Periph)
+BRD_PROTECT 1
+
+# Отключение возможности чтения через DroneCAN без авторизации
+CAN_P1_NODE_FREEZE 1

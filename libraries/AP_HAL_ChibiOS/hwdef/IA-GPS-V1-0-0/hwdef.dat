@@ -1,0 +1,53 @@
+# Конфигурация для кастомного узла AP_Periph CAN FD
+# MCU: STM32G431CBU3 (IronAxis GPS Node)
+
+MCU STM32G431xx
+CHIBIOS_MCU_ID STM32G431xx
+
+# Внешний кварц 24 МГц (согласно схеме Y1) [cite: 1]
+OSCILLATOR_HZ 24000000
+
+# Размер Flash (128 KB для G431CB) [cite: 1]
+FLASH_SIZE_KB 128
+
+# ID платы
+APJ_BOARD_ID 1055
+
+env AP_PERIPH 1
+
+# Настройка FDCAN1 (PA11/PA12) [cite: 1]
+PA11 FDCAN1_RX FDCAN1
+PA12 FDCAN1_TX FDCAN1
+
+# Настройка FDCAN2 (PB5/PB6) [cite: 1]
+PB5 FDCAN2_RX FDCAN2
+PB6 FDCAN2_TX FDCAN2
+
+# Настройка UART1 для GPS (mosaic-x5 COM1)
+# PA9 - TX, PA8 - RX [cite: 1]
+PA9 UART1_TX UART1
+PA8 UART1_RX UART1
+
+# Упорядочивание портов: UART1 становится первым GPS
+UART_ORDER UART1
+
+# GPIO управления 
+PA4 GPS_RESET OUTPUT HIGH  # Сброс GPS
+PA0 GPS_PPS INPUT          # Сигнал времени PPS
+PA1 CAN1_TERM OUTPUT LOW   # Терминация CAN1
+PB4 CAN2_TERM OUTPUT LOW   # Терминация CAN2
+
+# Поддержка Septentrio и DroneCAN
+define HAL_PERIPH_ENABLE_GPS
+define HAL_GPS_TYPE_DEFAULT 21  # 21: SBF (Septentrio Binary Format)
+define HAL_CANFD_SUPPORTED 1
+define HAL_CAN_POOL_SIZE 3500
+
+# Оптимизация под 128KB Flash
+define HAL_NO_LOGGING 1
+define HAL_MINIMIZE_FEATURES 1
+# Включаем проверку подписи прошивки
+define HAL_BOOTLOADER_VERIFY_SIGNATURE 1
+
+# Если требуется аппаратное шифрование (если поддерживает МК и ОС)
+define HAL_CRYPTO_AES_ENABLED 1
